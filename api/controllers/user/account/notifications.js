@@ -13,6 +13,9 @@ const headers = {
 export const pushSubscribe = {
 
 	GET  : async (req,res) => {
+	    if (!req.session.site_admin) {
+            res.status(401).json('Only a site admin may get push notification subscribers');
+        }
 
 		try {
 
@@ -38,6 +41,9 @@ export const pushSubscribe = {
 	},
 
 	POST : async (req, res) => {
+        if (!req.session.site_admin) {
+            res.status(401).json('Only a site admin may modify push notifications');
+        }
 
 		if (!req.params.subscriptionId) {
 			errorLogger.error(`No subscriptionID sent to the updater`);
@@ -79,6 +85,9 @@ export const pushSubscribe = {
 export const pushSync = {
 
 	POST : async (req, res) => {
+        if (!req.session.site_admin) {
+            res.status(401).json('Only a site admin may sync push notifications');
+        }
 
 		const sessionId = req.body.sessionid || req.session.id;
 		const push_notify = req.body.subscriptionId || null;

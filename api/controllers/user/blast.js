@@ -6,6 +6,9 @@ import { errorLogger } from '../../helpers/logger.js';
 export const pushMessage = {
 
 	POST: async (req, res) => {
+	    if (!req.session.site_admin) {
+			res.status(401).json('Only a site admin may send custom blasts');
+		}
 
 		const responseJSON = await notify({
 			...req.body,
