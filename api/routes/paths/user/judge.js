@@ -8,4 +8,5 @@ export default [
 	{ path : '/user/judge/{judgeId}/ballot/rubric'                         , module : saveRubric }        ,
 	{ path : '/user/judge/{judgeId}/section/{sectionId}/checkBallotAccess' , module : checkBallotAccess } ,
 	{ path : '/user/judge/{judgeId}/section/{sectionId}/getBallotSides'    , module : getBallotSides }    ,
+	{ path: '/user/judge', module : }
 ];
